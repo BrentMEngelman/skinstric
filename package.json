@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "gsap": "latest",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",

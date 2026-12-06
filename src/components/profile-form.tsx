@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { FiArrowLeft, FiCheck } from "react-icons/fi";
-import { ActionButton } from "@/components/action-button";
-import { TextField } from "@/components/text-field";
+import { FiCheck } from "react-icons/fi";
 import { submitProfile } from "@/lib/api";
 import { getSavedProfile, saveProfile, type Profile } from "@/lib/profile";
 import { validateProfile, type ProfileErrors } from "@/lib/validation";
@@ -15,6 +13,8 @@ export function ProfileForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [isComplete, setIsComplete] = useState(false);
+  const [step, setStep] = useState<"name" | "location">("name");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -23,6 +23,10 @@ export function ProfileForm() {
 
     return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, [step]);
 
   function updateField(field: keyof Profile, value: string) {
     setProfile((current) => ({ ...current, [field]: value }));
@@ -33,11 +37,20 @@ export function ProfileForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (step === "name") {
+      const nameError = validateProfile({ ...profile, location: "Valid" }).name;
+      setErrors(nameError ? { name: nameError } : {});
+      setMessage("");
+      if (nameError) return;
+      setStep("location");
+      return;
+    }
+
     const nextErrors = validateProfile(profile);
     setErrors(nextErrors);
     setMessage("");
     setIsComplete(false);
-
     if (Object.keys(nextErrors).length > 0) return;
 
     const normalizedProfile = {
@@ -46,7 +59,6 @@ export function ProfileForm() {
     };
 
     setIsSubmitting(true);
-
     try {
       saveProfile(normalizedProfile);
       setProfile(normalizedProfile);
@@ -64,79 +76,88 @@ export function ProfileForm() {
     }
   }
 
+  function handleBack() {
+    if (step === "location") {
+      setStep("name");
+      setMessage("");
+      setErrors({});
+      setIsComplete(false);
+    }
+  }
+
+  const isNameStep = step === "name";
+  const currentError = isNameStep ? errors.name : errors.location;
+
   return (
     <section className="profile-layout" aria-labelledby="profile-title">
-      <div className="profile-intro">
-        <p className="eyebrow">INTRODUCTION · STEP 01</p>
-        <h1 id="profile-title">
-          To begin,
-          <br />
-          <span>tell us about yourself.</span>
-        </h1>
-        <p className="profile-description">
-          A few details help us make your experience feel a little more like
-          yours.
-        </p>
-        <div className="profile-marker" aria-hidden="true">
-          <span>01</span>
-          <span className="marker-line" />
-          <span>02</span>
-        </div>
+      <h1 id="profile-title" className="profile-title">
+        To start analysis
+      </h1>
+
+      <div className="profile-orbits" aria-hidden="true">
+        <span />
+        <span />
+        <span />
       </div>
 
-      <form className="profile-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-heading">
-          <span>YOUR PROFILE</span>
-          <span>01 / 02</span>
-        </div>
-        <div className="fields">
-          <TextField
-            label="Name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder="Your name"
-            value={profile.name}
-            onChange={(event) => updateField("name", event.target.value)}
-            error={errors.name}
-          />
-          <TextField
-            label="Location"
-            name="location"
-            type="text"
-            autoComplete="address-level2"
-            placeholder="City, country"
-            value={profile.location}
-            onChange={(event) => updateField("location", event.target.value)}
-            error={errors.location}
-          />
-        </div>
-
-        <p className="form-hint">
-          Your details are kept on this device and used only to tailor your
-          experience.
+      <form className="reference-profile-form" onSubmit={handleSubmit} noValidate>
+        <p className="profile-cue">
+          {isNameStep ? "Click to type" : "Where are you located?"}
         </p>
-
+        <label htmlFor="profile-value" className="sr-only">
+          {isNameStep ? "Name" : "Location"}
+        </label>
+        <input
+          ref={inputRef}
+          id="profile-value"
+          name={step}
+          type="text"
+          autoComplete={isNameStep ? "name" : "address-level2"}
+          aria-invalid={Boolean(currentError)}
+          aria-describedby={currentError ? "profile-error" : undefined}
+          placeholder={isNameStep ? "Introduce yourself" : "Enter your location"}
+          value={isNameStep ? profile.name : profile.location}
+          onChange={(event) =>
+            updateField(isNameStep ? "name" : "location", event.target.value)
+          }
+          disabled={isSubmitting || isComplete}
+        />
+        {currentError && (
+          <p className="profile-error" id="profile-error" role="alert">
+            {currentError}
+          </p>
+        )}
         {message && (
           <p
-            className={`form-message${isComplete ? " form-message-success" : ""}`}
+            className={`profile-message${isComplete ? " profile-message-success" : ""}`}
             role={isComplete ? "status" : "alert"}
           >
             {isComplete && <FiCheck aria-hidden="true" />}
             {message}
           </p>
         )}
-
-        <div className="form-actions">
-          <Link href="/" className="back-button">
-            <FiArrowLeft aria-hidden="true" />
-            Back
-          </Link>
-          <ActionButton type="submit" loading={isSubmitting}>
-            Proceed
-          </ActionButton>
-        </div>
+        {!isComplete && (
+          <button className="profile-proceed" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Submitting" : "Proceed"}
+          </button>
+        )}
       </form>
+
+      {step === "name" ? (
+        <Link href="/" className="reference-back">
+          <span className="reference-diamond" aria-hidden="true">
+            <i />
+          </span>
+          <span>Back</span>
+        </Link>
+      ) : (
+        <button type="button" className="reference-back" onClick={handleBack}>
+          <span className="reference-diamond" aria-hidden="true">
+            <i />
+          </span>
+          <span>Back</span>
+        </button>
+      )}
     </section>
   );
 }
