@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { FiCheck } from "react-icons/fi";
-import { submitProfile } from "@/lib/api";
+import { useRouter } from "next/navigation";
 import { getSavedProfile, saveProfile, type Profile } from "@/lib/profile";
 import { validateProfile, type ProfileErrors } from "@/lib/validation";
 
 export function ProfileForm() {
+  const router = useRouter();
   const [profile, setProfile] = useState<Profile>({ name: "", location: "" });
   const [errors, setErrors] = useState<ProfileErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
-  const [isComplete, setIsComplete] = useState(false);
   const [step, setStep] = useState<"name" | "location">("name");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -31,7 +30,6 @@ export function ProfileForm() {
   function updateField(field: keyof Profile, value: string) {
     setProfile((current) => ({ ...current, [field]: value }));
     setMessage("");
-    setIsComplete(false);
     setErrors((current) => ({ ...current, [field]: undefined }));
   }
 
@@ -50,7 +48,6 @@ export function ProfileForm() {
     const nextErrors = validateProfile(profile);
     setErrors(nextErrors);
     setMessage("");
-    setIsComplete(false);
     if (Object.keys(nextErrors).length > 0) return;
 
     const normalizedProfile = {
@@ -61,15 +58,12 @@ export function ProfileForm() {
     setIsSubmitting(true);
     try {
       saveProfile(normalizedProfile);
-      setProfile(normalizedProfile);
-      const result = await submitProfile(normalizedProfile);
-      setMessage(result.SUCCESS);
-      setIsComplete(true);
+      router.push("/upload");
     } catch (error) {
       setMessage(
         error instanceof Error
           ? error.message
-          : "We couldn't submit your profile. Please try again.",
+          : "Your profile could not be saved. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -81,7 +75,6 @@ export function ProfileForm() {
       setStep("name");
       setMessage("");
       setErrors({});
-      setIsComplete(false);
     }
   }
 
@@ -100,7 +93,11 @@ export function ProfileForm() {
         <span />
       </div>
 
-      <form className="reference-profile-form" onSubmit={handleSubmit} noValidate>
+      <form
+        className="reference-profile-form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <p className="profile-cue">
           {isNameStep ? "Click to type" : "Where are you located?"}
         </p>
@@ -115,12 +112,14 @@ export function ProfileForm() {
           autoComplete={isNameStep ? "name" : "address-level2"}
           aria-invalid={Boolean(currentError)}
           aria-describedby={currentError ? "profile-error" : undefined}
-          placeholder={isNameStep ? "Introduce yourself" : "Enter your location"}
+          placeholder={
+            isNameStep ? "Introduce yourself" : "Enter your location"
+          }
           value={isNameStep ? profile.name : profile.location}
           onChange={(event) =>
             updateField(isNameStep ? "name" : "location", event.target.value)
           }
-          disabled={isSubmitting || isComplete}
+          disabled={isSubmitting}
         />
         {currentError && (
           <p className="profile-error" id="profile-error" role="alert">
@@ -128,19 +127,17 @@ export function ProfileForm() {
           </p>
         )}
         {message && (
-          <p
-            className={`profile-message${isComplete ? " profile-message-success" : ""}`}
-            role={isComplete ? "status" : "alert"}
-          >
-            {isComplete && <FiCheck aria-hidden="true" />}
+          <p className="profile-message" role="alert">
             {message}
           </p>
         )}
-        {!isComplete && (
-          <button className="profile-proceed" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Submitting" : "Proceed"}
-          </button>
-        )}
+        <button
+          className="profile-proceed"
+          type="submit"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Saving" : "Proceed"}
+        </button>
       </form>
 
       {step === "name" ? (
