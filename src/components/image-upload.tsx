@@ -84,7 +84,7 @@ export function ImageUpload() {
         ]),
       ) as Record<DemographicGroup, string>;
 
-      saveAnalysis({ response, selections });
+      saveAnalysis({ response, selections, source: "upload" });
       router.push("/results");
     } catch (submitError) {
       setError(

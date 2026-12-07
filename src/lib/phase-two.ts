@@ -8,10 +8,12 @@ export type PhaseTwoResponse = {
 };
 
 export type DemographicSelections = Record<DemographicGroup, string>;
+export type AnalysisSource = "upload" | "selfie";
 
 export type SavedAnalysis = {
   response: PhaseTwoResponse;
   selections: DemographicSelections;
+  source?: AnalysisSource;
 };
 
 const PHASE_TWO_API_URL =
@@ -148,7 +150,11 @@ export function getSavedAnalysis(): SavedAnalysis | null {
       selections[group] = selected;
     }
 
-    return { response: parsed.response, selections };
+    return {
+      response: parsed.response,
+      selections,
+      source: parsed.source === "selfie" ? "selfie" : "upload",
+    };
   } catch {
     return null;
   }

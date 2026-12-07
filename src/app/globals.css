@@ -1635,6 +1635,209 @@ a {
   text-transform: uppercase;
 }
 
+.method-content {
+  width: min(760px, calc(100% - 48px));
+  margin: clamp(70px, 13vh, 150px) auto 60px;
+}
+
+.method-content > .phase-eyebrow {
+  margin: 0 0 15px;
+}
+
+.method-content h1 {
+  max-width: 640px;
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.method-description {
+  margin: 15px 0 34px;
+  color: #777a7e;
+  font-size: 12px;
+}
+
+.method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #dfe0de;
+  border-bottom: 1px solid #dfe0de;
+}
+
+.method-option {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 16px;
+  min-height: 150px;
+  padding: 22px 24px;
+  transition: background 180ms ease;
+}
+
+.method-option + .method-option {
+  border-left: 1px solid #dfe0de;
+}
+
+.method-option:hover {
+  background: #f2f3f1;
+}
+
+.method-option-number {
+  align-self: start;
+  padding-top: 4px;
+  color: #969a9e;
+  font-size: 10px;
+}
+
+.method-option-copy {
+  display: grid;
+  gap: 9px;
+}
+
+.method-option-copy strong {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.method-option-copy > span {
+  max-width: 220px;
+  color: #777a7e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.method-option-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.method-content > .phase-back {
+  display: inline-flex;
+  margin-top: 30px;
+}
+
+.method-option:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #626a73;
+  outline-offset: -3px;
+}
+
+.selfie-layout {
+  align-items: start;
+}
+
+.selfie-workspace {
+  width: min(760px, 100%);
+}
+
+.selfie-stage {
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9eae8;
+}
+
+.selfie-stage.is-live {
+  background: #151617;
+}
+
+.selfie-video,
+.selfie-preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selfie-preview-image {
+  object-fit: contain;
+}
+
+.selfie-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  color: #73777b;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.selfie-placeholder svg {
+  width: 25px;
+  height: 25px;
+}
+
+.selfie-status {
+  margin: 10px 0 0;
+  color: #85898e;
+  font-size: 10px;
+}
+
+.selfie-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.selfie-controls .phase-next {
+  gap: 10px;
+}
+
+.selfie-controls .phase-next svg,
+.selfie-retake svg {
+  width: 15px;
+  height: 15px;
+}
+
+.selfie-retake {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #bfc2c3;
+  background: transparent;
+  color: #1a1b1c;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.selfie-retake:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.selfie-page .phase-navigation {
+  justify-content: flex-start;
+  gap: 28px;
+}
+
+.selfie-page .phase-navigation .phase-back:last-child {
+  color: #1a1b1c;
+}
+
+.selfie-controls button:focus-visible,
+.selfie-page .phase-navigation a:focus-visible {
+  outline: 2px solid #626a73;
+  outline-offset: 3px;
+}
+
 @media (max-width: 1000px) {
   .phase-layout {
     grid-template-columns: minmax(165px, 195px) minmax(0, 1fr);
@@ -1711,6 +1914,39 @@ a {
     grid-column: auto;
   }
 
+  .method-content {
+    width: auto;
+    margin: 54px 22px 36px;
+  }
+
+  .method-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .method-option {
+    min-height: 122px;
+    padding: 18px 12px;
+  }
+
+  .method-option + .method-option {
+    border-top: 1px solid #dfe0de;
+    border-left: 0;
+  }
+
+  .selfie-layout {
+    gap: 22px;
+  }
+
+  .selfie-stage {
+    aspect-ratio: 3 / 4;
+    max-height: 58svh;
+  }
+
+  .selfie-page .phase-navigation {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
   .demographic-card-header {
     min-height: 48px;
   }
@@ -1736,5 +1972,11 @@ a {
   .upload-file-actions > div {
     justify-content: space-between;
     width: 100%;
+  }
+
+  .selfie-page .phase-navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 }

@@ -58,7 +58,7 @@ export function ProfileForm() {
     setIsSubmitting(true);
     try {
       saveProfile(normalizedProfile);
-      router.push("/upload");
+      router.push("/analysis-method");
     } catch (error) {
       setMessage(
         error instanceof Error

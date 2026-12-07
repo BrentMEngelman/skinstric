@@ -11,6 +11,7 @@ import {
 import {
   getSavedAnalysis,
   saveAnalysis,
+  type AnalysisSource,
   type DemographicGroup,
   type DemographicSelections,
   type PhaseTwoResponse,
@@ -23,6 +24,7 @@ export function AnalysisResults() {
   const [selections, setSelections] = useState<DemographicSelections | null>(
     null,
   );
+  const [source, setSource] = useState<AnalysisSource>("upload");
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -31,6 +33,7 @@ export function AnalysisResults() {
       if (savedAnalysis) {
         setResponse(savedAnalysis.response);
         setSelections(savedAnalysis.selections);
+        setSource(savedAnalysis.source ?? "upload");
       }
     });
 
@@ -42,7 +45,7 @@ export function AnalysisResults() {
 
     const nextSelections = { ...selections, [group]: category };
     setSelections(nextSelections);
-    saveAnalysis({ response, selections: nextSelections });
+    saveAnalysis({ response, selections: nextSelections, source });
   }
 
   return (
@@ -101,11 +104,12 @@ export function AnalysisResults() {
           )}
 
           <nav className="phase-navigation" aria-label="Results navigation">
-            <Link href="/upload" className="phase-back">
+            <Link href="/analysis-method" className="phase-back">
               Back
             </Link>
             <Link href="/" className="phase-next">
-              Next <FiArrowUpRight aria-hidden="true" />
+              Finish
+              <FiArrowUpRight aria-hidden="true" />
             </Link>
           </nav>
         </section>
