@@ -1253,7 +1253,24 @@ a {
   font-size: 12px;
   line-height: 1.7;
 }
+.method-page .phase-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100dvh - 80px); /* adjusts for SiteHeader height */
+  padding: 2rem clamp(1.25rem, 4vw, 3rem);
+}
 
+.method-page .phase-workspace {
+  width: 100%;
+  max-width: 1120px; /* wider room than narrow sidebar-paired layouts */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 .upload-stage {
   position: relative;
   display: grid;

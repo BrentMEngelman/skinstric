@@ -10,6 +10,7 @@ import {
   type PhaseTwoResponse,
 } from "@/lib/phase-two";
 import { getSavedProfile, type Profile } from "@/lib/profile";
+import { ResultsFooterNav } from "./results-footer-Nav";
 
 type AnalysisCategory =
   | "demographics"
@@ -169,24 +170,7 @@ export function AnalysisResults() {
         )}
       </div>
 
-      <nav className="results-footer-nav" aria-label="Analysis navigation">
-        <Link href="/analysis-method" className="results-footer-action">
-          <span className="results-footer-diamond" aria-hidden="true">
-            <span className="results-footer-arrow is-back" />
-          </span>
-          <span>Back</span>
-        </Link>
-        <button
-          type="button"
-          className="results-footer-action"
-          onClick={() => setIsSummaryOpen(true)}
-        >
-          <span>Get summary</span>
-          <span className="results-footer-diamond" aria-hidden="true">
-            <span className="results-footer-arrow is-forward" />
-          </span>
-        </button>
-      </nav>
+      <ResultsFooterNav onOpenSummary={() => setIsSummaryOpen(true)}/>
 
       {isSummaryOpen && (
         <div

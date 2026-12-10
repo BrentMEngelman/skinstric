@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getSavedProfile, saveProfile, type Profile } from "@/lib/profile";
 import { validateProfile, type ProfileErrors } from "@/lib/validation";
+import { BackAction } from "./backaction";
 
 export function ProfileForm() {
   const router = useRouter();
@@ -134,19 +135,9 @@ export function ProfileForm() {
       </form>
 
       {step === "name" ? (
-        <Link href="/" className="reference-back">
-          <span className="reference-diamond" aria-hidden="true">
-            <i />
-          </span>
-          <span>Back</span>
-        </Link>
+        <BackAction href="/" className="reference-back" />
       ) : (
-        <button type="button" className="reference-back" onClick={handleBack}>
-          <span className="reference-diamond" aria-hidden="true">
-            <i />
-          </span>
-          <span>Back</span>
-        </button>
+        <BackAction href="/" className="reference-back" onClick={handleBack} />
       )}
     </section>
   );
