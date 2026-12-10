@@ -25,6 +25,9 @@ export function SiteHeader({ reveal = false }: SiteHeaderProps) {
           unoptimized
         />
       </div>
+      <button className="code__btn" type="button">
+        ENTER CODE
+      </button>
     </header>
   );
 }

@@ -46,7 +46,7 @@ a {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   min-height: 88px;
   border-bottom: 1px solid rgba(36, 36, 36, 0.09);
 }
@@ -63,7 +63,19 @@ a {
   height: 18px;
   flex: none;
 }
-
+.code__btn {
+  margin: 0 16px;
+  padding: 8px 16px;
+  height: 36px;
+  border: none;
+  background-color: #1a1b1c;
+  color: #fcfcfc;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  scale: 0.8;
+  cursor: pointer;
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -642,7 +654,7 @@ a {
   min-height: 64px;
   padding: 0 32px;
   border: 0;
-  justify-content: flex-start;
+  justify-content: space-between;
 }
 
 .introduction-page .brand {
@@ -927,10 +939,12 @@ a {
 
 /* Reference landing page */
 .landing-page {
+  position: relative;
+  width: 100%;
   height: 100svh;
   min-height: 560px;
   padding: 0;
-  background: #fbfbfa;
+  background: #fff;
   overflow: hidden;
 }
 
@@ -941,9 +955,15 @@ a {
   left: 0;
   width: 100%;
   min-height: 64px;
-  padding: 0 32px;
+  padding: 0 16px 0 32px;
   border: 0;
-  justify-content: flex-start;
+  justify-content: space-between;
+}
+
+.landing-page .site-header .code__btn {
+  margin-right: 0;
+  padding-right: 14px;
+  padding-left: 14px;
 }
 
 .reference-brand {
@@ -956,10 +976,10 @@ a {
 .landing-page .hero {
   position: relative;
   width: 100%;
-  height: calc(100svh - 106px);
-  min-height: 454px;
+  height: 100svh;
+  min-height: 560px;
   margin: 0;
-  padding: 64px 0 106px;
+  padding: 0;
 }
 
 .reference-lines {
@@ -973,27 +993,46 @@ a {
 .reference-lines path {
   fill: none;
   stroke: #bfc4c9;
-  stroke-width: 1.15;
-  stroke-dasharray: 1.6 5.8;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
   stroke-linecap: round;
   opacity: 0.9;
+  transition: opacity 400ms ease;
+}
+
+.hero-hover-left .reference-line-right,
+.hero-hover-left .hero-control-take-test,
+.hero-hover-right .reference-line-left,
+.hero-hover-right .hero-control-discover {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .landing-page h1 {
   position: absolute;
   z-index: 3;
-  top: 29svh;
+  top: 33.6%;
   left: 50%;
   width: max-content;
+  max-width: 90vw;
   margin: 0;
   transform: translateX(-50%);
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
   color: #1a1b1c;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(68px, 6.82vw, 86px);
+  font-size: 128px;
   font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 0.94;
+  letter-spacing: -0.06em;
+  line-height: 125px;
   text-align: center;
+}
+
+.landing-page .hero h1.moveright {
+  transform: translateX(calc(-50% + clamp(36px, 17vw, 215px)));
+}
+
+.landing-page .hero h1.moveleft {
+  transform: translateX(calc(-50% - clamp(36px, 17vw, 215px)));
 }
 
 .landing-page h1 span {
@@ -1006,111 +1045,58 @@ a {
 }
 
 .landing-page h1 span:last-child {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
-.clinical-button,
-.begin-link {
+.hero-control {
   position: absolute;
   z-index: 4;
-  top: 48svh;
+  top: 50%;
   display: flex;
   align-items: center;
-  height: 42px;
-  border: 0;
-  background: transparent;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-
-.clinical-button {
-  left: 52px;
-  gap: 8px;
-  color: #a0a4ab;
-  opacity: 1;
-  cursor: default;
-}
-
-.begin-link {
-  right: 52px;
-  gap: 16px;
-  min-height: 42px;
-  padding: 0;
+  gap: 34px;
   color: #1a1b1c;
-  font-family: Arial, Helvetica, sans-serif;
-  letter-spacing: -0.02em;
-}
-
-.landing-page .begin-link {
-  border: 0;
-  background: transparent;
-}
-
-.begin-link:hover {
-  background: transparent;
-  color: #1a1b1c;
-}
-
-.diamond-button {
-  position: relative;
-  display: inline-grid;
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-  place-items: center;
-  border: 1px solid currentColor;
-  transform: rotate(45deg) scale(0.82);
-}
-
-.diamond-button i {
-  width: 5px;
-  height: 5px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(-45deg) translate(-1px, 1px);
-}
-
-.begin-link .diamond-button i {
-  width: 6px;
-  height: 6px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-}
-
-.experience-link {
-  display: none;
-}
-
-.landing-page .landing-footer {
-  position: absolute;
-  z-index: 5;
-  bottom: 36px;
-  left: 0;
-  display: grid;
-  grid-template-columns: 13.6% 16.6% 15.8% 16.9% 15% 13.3%;
-  justify-content: space-between;
-  width: 100%;
-  height: 54px;
-  min-height: 54px;
-  padding: 0 2.65%;
-  border: 0;
-  color: #9da1a7;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: -0.035em;
-  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: opacity 300ms ease;
 }
 
-.landing-page .landing-footer p {
-  margin: 0;
-}
-
-.landing-page .landing-footer p strong {
+.hero-control img {
   display: block;
-  color: #1a1b1c;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  width: clamp(44px, 3.5vw, 88px);
+  height: auto;
+  flex: none;
+}
+
+.hero-control-icon {
+  transition: opacity 300ms ease;
+}
+
+.hero-control-discover {
+  left: 6%;
+  gap: 18px;
+}
+
+.hero-control-take-test {
+  right: 7.8%;
+  gap: 11px;
+}
+
+.landing-description {
+  position: absolute;
+  z-index: 4;
+  bottom: 4.4%;
+  left: 3%;
+  width: min(334px, 85vw);
+  margin: 0;
+  color: #292a2c;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-transform: uppercase;
 }
 
 @media (max-width: 760px) {
@@ -1125,111 +1111,48 @@ a {
   }
 
   .landing-page .hero {
-    height: calc(100svh - 72px);
-    min-height: 528px;
-    padding: 64px 0 72px;
-  }
-
-  .reference-lines {
-    height: 100%;
+    min-height: 600px;
   }
 
   .reference-lines path {
-    stroke-width: 1.4;
+    stroke-width: 1.2;
   }
 
   .landing-page h1 {
-    top: 36svh;
-    font-size: clamp(46px, 14vw, 56px);
-    line-height: 0.98;
+    top: 33%;
+    font-size: clamp(38px, 11vw, 84px);
+    letter-spacing: -0.075em;
+    line-height: 1;
   }
 
-  .landing-page h1 span:last-child {
-    margin-top: 2px;
-  }
-
-  .clinical-button,
-  .begin-link {
-    top: 47.8svh;
-  }
-
-  .clinical-button {
-    left: 36px;
-  }
-
-  .begin-link {
-    right: 36px;
-  }
-
-  .clinical-button,
-  .begin-link {
-    display: flex;
+  .hero-control {
+    top: 61%;
     flex-direction: column;
-    justify-content: flex-end;
-    height: 58px;
-    gap: 9px;
-    font-size: 8px;
-    white-space: nowrap;
-  }
-
-  .clinical-button .diamond-button,
-  .begin-link .diamond-button {
-    order: -1;
-  }
-
-  .clinical-button {
-    width: 84px;
-  }
-
-  .begin-link {
-    width: 48px;
-  }
-
-  .diamond-button {
-    width: 23px;
-    height: 23px;
-    flex-basis: 23px;
-  }
-
-  .experience-link {
-    position: absolute;
-    z-index: 4;
-    top: calc(47.8svh + 68px);
-    left: 50%;
-    display: block;
-    width: 114px;
-    min-height: 17px;
-    padding: 0;
-    transform: translateX(11%);
-    border: 0;
-    background: transparent;
-    color: #1a1b1c;
+    gap: 8px;
     font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
 
-  .experience-link:hover {
-    background: transparent;
+  .hero-control img {
+    width: 44px;
   }
 
-  .landing-page .landing-footer {
-    bottom: 36px;
-    grid-template-columns: 138px 110px;
-    column-gap: 26px;
-    justify-content: space-between;
-    height: 54px;
-    padding: 0 28px;
-    font-size: 9px;
-    line-height: 1.25;
+  .hero-control-discover {
+    left: 7%;
   }
 
-  .landing-page .landing-footer p strong {
-    white-space: nowrap;
+  .hero-control-take-test {
+    right: 7%;
+    gap: 8px;
   }
 
-  .landing-page .landing-footer p:nth-child(n + 3) {
-    display: none;
+  .landing-description {
+    bottom: 24px;
+    left: 22px;
+    width: calc(100% - 44px);
+    font-size: clamp(12px, 3.2vw, 15px);
+    letter-spacing: -0.025em;
+    line-height: 1.45;
   }
 }
 
