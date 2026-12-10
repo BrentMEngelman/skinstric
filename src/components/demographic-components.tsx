@@ -11,7 +11,7 @@ const GROUP_TITLES: Record<DemographicGroup, string> = {
   gender: "Gender categories",
 };
 
-function formatCategory(category: string) {
+export function formatCategory(category: string) {
   return category.replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
 }
 

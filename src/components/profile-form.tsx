@@ -131,13 +131,6 @@ export function ProfileForm() {
             {message}
           </p>
         )}
-        <button
-          className="profile-proceed"
-          type="submit"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Saving" : "Proceed"}
-        </button>
       </form>
 
       {step === "name" ? (
