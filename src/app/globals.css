@@ -46,9 +46,22 @@ a {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-height: 88px;
   border-bottom: 1px solid rgba(36, 36, 36, 0.09);
+}
+
+.site-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header-intro {
+  display: block;
+  width: auto;
+  height: 16px;
+  flex: none;
 }
 
 .brand {
@@ -935,8 +948,8 @@ a {
 
 .reference-brand {
   color: #1a1b1c;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -1227,25 +1240,10 @@ a {
   color: #1a1b1c;
 }
 
-.phase-header {
+.phase-page .site-header {
   min-height: 64px;
   padding: 0 32px;
   border-bottom: 1px solid #e6e6e3;
-}
-
-.phase-header .brand {
-  gap: 0;
-}
-
-.phase-header .brand-name {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.phase-header .brand-divider,
-.phase-header .brand-caption {
-  display: none;
 }
 
 .phase-step,
@@ -1856,7 +1854,7 @@ a {
 }
 
 @media (max-width: 700px) {
-  .phase-header {
+  .phase-page .site-header {
     padding: 0 22px;
   }
 

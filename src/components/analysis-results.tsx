@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site-header";
 import {
   DemographicCard,
   SidebarSummary,
@@ -50,12 +50,7 @@ export function AnalysisResults() {
 
   return (
     <main className="phase-page results-page">
-      <header className="site-header phase-header">
-        <Brand />
-        <span className="phase-step">
-          03 <span>/</span> Results
-        </span>
-      </header>
+      <SiteHeader />
 
       <div className="phase-layout results-layout">
         <SidebarSummary

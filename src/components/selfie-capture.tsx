@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { FiArrowUpRight, FiCamera, FiRefreshCw } from "react-icons/fi";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site-header";
 import { SidebarSummary } from "@/components/demographic-components";
 import {
   analyzeImage,
@@ -239,12 +239,7 @@ export function SelfieCapture() {
 
   return (
     <main className="phase-page selfie-page" ref={pageRef}>
-      <header className="site-header phase-header" data-selfie-reveal>
-        <Brand />
-        <span className="phase-step">
-          03 <span>/</span> Selfie capture
-        </span>
-      </header>
+      <SiteHeader reveal />
 
       <div className="phase-layout selfie-layout">
         <SidebarSummary profile={profile} />

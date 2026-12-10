@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { FiArrowUpRight, FiImage, FiTrash2 } from "react-icons/fi";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site-header";
 import { SidebarSummary } from "@/components/demographic-components";
 import {
   analyzeImage,
@@ -99,12 +99,7 @@ export function ImageUpload() {
 
   return (
     <main className="phase-page">
-      <header className="site-header phase-header">
-        <Brand />
-        <span className="phase-step">
-          02 <span>/</span> Image analysis
-        </span>
-      </header>
+      <SiteHeader />
 
       <div className="phase-layout">
         <SidebarSummary profile={profile} />

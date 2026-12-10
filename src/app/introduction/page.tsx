@@ -1,12 +1,10 @@
 import { ProfileForm } from "@/components/profile-form";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site-header";
 
 export default function IntroductionPage() {
   return (
     <main className="introduction-page">
-      <header className="site-header">
-        <Brand />
-      </header>
+      <SiteHeader />
       <ProfileForm />
     </main>
   );

@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site-header";
 
 export default function AnalysisMethodPage() {
   return (
     <main className="phase-page method-page">
-      <header className="site-header phase-header">
-        <Brand />
-        <span className="phase-step">
-          02 <span>/</span> Choose an image method
-        </span>
-      </header>
+      <SiteHeader />
 
       <section className="method-content" aria-labelledby="method-title">
         <p className="phase-eyebrow">Personalized analysis</p>

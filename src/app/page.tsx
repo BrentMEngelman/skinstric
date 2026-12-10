@@ -1,17 +1,10 @@
-"use client";
-
-import Link from "next/link";
 import { ActionLink } from "@/components/action-link";
+import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
-  
   return (
-    <main className="landing-page" >
-      <header className="site-header">
-        <Link href="/" className="reference-brand">
-          SKINSTRIC
-        </Link>
-      </header>
+    <main className="landing-page">
+      <SiteHeader />
 
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title" data-reveal>
